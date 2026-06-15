@@ -1,0 +1,731 @@
+{
+  "name": "Cold mailing Test",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ",
+          "mode": "list",
+          "cachedResultName": "BASE COLD MAIL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 996626893,
+          "mode": "list",
+          "cachedResultName": "Extraction de leads ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit#gid=996626893"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1216,
+        -720
+      ],
+      "id": "64cf5624-6b8b-48c8-9dfd-f72d908f8b4a",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pje9T8IYNsvrozkJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2208,
+        -624
+      ],
+      "id": "868c00cf-dc1b-4d3f-8f7f-f1ac292db303",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        7056,
+        -16
+      ],
+      "id": "0ff87f3a-3e52-4d4f-9762-f9022d860306",
+      "name": "Wait",
+      "webhookId": "0bcd486e-c9ab-4858-8317-27010c5b684a",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        768,
+        -736
+      ],
+      "id": "6b3fade7-e262-4e0c-8ac9-afc3400648ef",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ",
+          "mode": "list",
+          "cachedResultName": "BASE COLD MAIL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 821127024,
+          "mode": "list",
+          "cachedResultName": "Cold Mail",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit#gid=821127024"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Draft",
+            "Prénom ": "={{ $('Loop Over Items').item.json[\"First Name\"] }}",
+            "Nom": "={{ $('Loop Over Items').item.json[\"Last Name\"] }}",
+            "Entreprise": "={{ $('Loop Over Items').item.json[\"Company Name\"] }}",
+            "Email": "={{ $('Loop Over Items').item.json.Email }}",
+            "Site ": "={{ $('Loop Over Items').item.json.Website }}",
+            "Objet de mail": "={{ $json.Objet }}",
+            "Mail 1": "={{ $json.Mail }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nom",
+              "displayName": "Nom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Prénom ",
+              "displayName": "Prénom ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Entreprise",
+              "displayName": "Entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Site ",
+              "displayName": "Site ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Objet de mail",
+              "displayName": "Objet de mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mail 1",
+              "displayName": "Mail 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date d'envoie",
+              "displayName": "Date d'envoie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Relance 1",
+              "displayName": "Relance 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date de Relance 1",
+              "displayName": "Date de Relance 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Relance 2 ",
+              "displayName": "Relance 2 ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date de relance 2",
+              "displayName": "Date de relance 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        6320,
+        -400
+      ],
+      "id": "8f3d3aa5-b3d1-462e-8bb7-3c7c01fede90",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pje9T8IYNsvrozkJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 90
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1824,
+        -704
+      ],
+      "id": "737462ac-4f57-4b13-89f1-fc12a323c006",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Loop Over Items').item.json[\"Type de Cible \"] }}",
+                    "rightValue": "=CIBLE 1",
+                    "operator": {
+                      "type": "dateTime",
+                      "operation": "equals"
+                    },
+                    "id": "978aa3e3-c98f-4249-92d2-e95cf4d9fc40"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "286a4a40-6b0d-4340-88a3-1ffd1df32022",
+                    "leftValue": "={{ $('Loop Over Items').item.json[\"Type de Cible \"] }}",
+                    "rightValue": "=CIBLE 2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "54397acb-b2e6-468f-b3de-db0736ee3a3f",
+                    "leftValue": "={{ $('Loop Over Items').item.json[\"Type de Cible \"] }}",
+                    "rightValue": "=CIBLE 3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "61208020-9c2f-473d-bb08-e176086c1faf",
+                    "leftValue": "={{ $('Loop Over Items').item.json[\"Type de Cible \"] }}",
+                    "rightValue": "CIBLE 4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e873f5ee-f91e-455b-a315-f5fee46d3207",
+                    "leftValue": "={{ $('Loop Over Items').item.json[\"Type de Cible \"] }}",
+                    "rightValue": "CIBLE 5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2752,
+        -640
+      ],
+      "id": "7f69eb5d-3643-4793-bdff-b12d56631f74",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prenom = String($json[\"First Name\"] || \"\").trim();\nconst genre = String($json.Genre || \"\").trim().toUpperCase();\n\nconst hello = prenom ? `Bonjour ${prenom},` : \"Bonjour,\";\nconst interesse = genre === \"F\" ? \"disponible\" : \"disponible\";\n\nconst objet_email = \"Un partenaire technique fiable pour votre agence\";\n\nconst mail_personnalise =\n`${hello}\n\nJe sais par expérience qu'il est difficile pour une agence digitale de trouver des partenaires de sous-traitance qui respectent les standards de qualité et les délais.\n\nJe suis François, de l'agence 3Juillet. Nous intervenons en marque blanche pour des agences qui ne souhaitent pas compromettre leur réputation sur la partie technique.\n\nL'objectif est simple : vous permettre d’absorber vos pics d’activité en vous appuyant sur une équipe senior, uniquement lorsque le besoin se présente.\n\nSi vous êtes ${interesse}, je serais ravi d’échanger quelques minutes avec vous.\n\nCordialement,\nFrançois`;\n\nreturn {\n  json: {\n    \"First Name\": prenom,\n    \"Genre\": genre,\n    objet_email,\n    mail_personnalise\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4032,
+        -1152
+      ],
+      "id": "8072de9f-d0c1-490f-86ee-ca8be80d3a3c",
+      "name": "Cible 1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prenom = String($json[\"First Name\"] || \"\").trim();\nconst genre = String($json.Genre || \"\").trim().toUpperCase();\n\nconst hello = prenom ? `Bonjour ${prenom},` : \"Bonjour,\";\nconst interesse = genre === \"F\" ? \"intéressée\" : \"intéressé\";\n\nconst objet_email = \" Fluidifier votre coordination (Retour d'expérience ELA)\";\n\nconst mail_personnalise =\n`${hello}\n\nJe suis François, directeur de l’agence 3Juillet. J’ai accompagné plusieurs associations structurées, dont l’association ELA, sur leurs sujets d’organisation.\n\nCoordonner salariés, bénévoles et antennes avec des outils hétérogènes est une réalité fréquente dans le secteur associatif.\n\nNous concevons des portails simples permettant de centraliser les actions et de faciliter le suivi, sans complexifier le quotidien des équipes.\n\nSi vous êtes ${interesse}, je vous propose un échange de trente minutes, sans engagement.\n\nBien à vous,\nFrançois`;\n\nreturn {\n  json: {\n    \"First Name\": prenom,\n    \"Genre\": genre,\n    objet_email,\n    mail_personnalise\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4064,
+        -880
+      ],
+      "id": "43c81e26-e6d4-4d7c-8a71-c68544234192",
+      "name": "Cible 2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prenom = String($json[\"First Name\"] || \"\").trim();\nconst genre = String($json.Genre || \"\").trim().toUpperCase();\n\nconst hello = prenom ? `Bonjour ${prenom},` : \"Bonjour,\";\nconst interesse = genre === \"F\" ? \"disponible\" : \"disponible\";\n\nconst objet_email = \" Sécuriser vos flux documentaires (Retour d'expérience Barreau)\";\n\nconst mail_personnalise =\n`${hello}\n\nJe suis François, de l’agence 3Juillet. J’accompagne des structures comme le Barreau des Hauts-de-Seine ou Barotech sur leurs enjeux d’organisation digitale.\n\nDans les cabinets structurés, les validations par e-mail et les versions multiples de documents peuvent rapidement devenir chronophages.\n\nNous mettons en place des portails documentaires permettant de centraliser les échanges et de fluidifier les circuits internes.\n\nSi vous êtes ${interesse}, je serais ravi d’en discuter lors d’un échange de trente minutes.\n\nCordialement,\nFrançois`;\n\nreturn {\n  json: {\n    \"First Name\": prenom,\n    \"Genre\": genre,\n    objet_email,\n    mail_personnalise\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4000,
+        -608
+      ],
+      "id": "13d4cb40-195b-420d-baf6-ec222f5f69d4",
+      "name": "Cible 3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prenom = String($json[\"First Name\"] || \"\").trim();\nconst genre = String($json.Genre || \"\").trim().toUpperCase();\n\nconst hello = prenom ? `Bonjour ${prenom},` : \"Bonjour,\";\nconst interesse = genre === \"F\" ? \"intéressée\" : \"intéressé\";\n\nconst objet_email = \"Moins d'appels, plus de gestion (Référence John Taylor)\";\n\nconst mail_personnalise =\n`${hello}\n\nJe suis François, de l’agence 3Juillet. J’ai travaillé par le passé avec John Taylor Immobilier sur leurs outils de gestion.\n\nDans la gestion de biens, les sollicitations par e-mail et les demandes répétitives mobilisent beaucoup de temps.\n\nNous développons des extranets permettant de centraliser les documents et le suivi, afin de soulager les équipes au quotidien.\n\nSi vous êtes ${interesse}, je vous propose un échange de trente minutes pour en discuter.\n\nBien cordialement,\nFrançois`;\n\nreturn {\n  json: {\n    \"First Name\": prenom,\n    \"Genre\": genre,\n    objet_email,\n    mail_personnalise\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4000,
+        -368
+      ],
+      "id": "f0b05de5-a5f9-4744-b7dd-2fa889457640",
+      "name": "Cible 4"
+    },
+    {
+      "parameters": {
+        "jsCode": "const prenom = String($json[\"First Name\"] || \"\").trim();\nconst genre = String($json.Genre || \"\").trim().toUpperCase();\n\nconst hello = prenom ? `Bonjour ${prenom},` : \"Bonjour,\";\nconst interesse = genre === \"F\" ? \"disponible\" : \"disponible\";\n\nconst objet_email = \"Optimisation de vos process (retours IMSS / Merz Pharma)\";\n\nconst mail_personnalise =\n`${hello}\n\nJe suis François Irigoyen, directeur de l’agence 3Juillet. J’accompagne depuis de nombreuses années des structures du médico-social sur leurs sujets d’organisation.\n\nDans des environnements multi-équipes, la circulation de l’information et la gestion des plannings peuvent devenir sources de tension.\n\nNous concevons des outils internes visant à centraliser les informations opérationnelles et à simplifier la coordination.\n\nSi vous êtes ${interesse}, je vous propose un échange de trente minutes, sans engagement.\n\nBien à vous,\nFrançois`;\n\nreturn {\n  json: {\n    \"First Name\": prenom,\n    \"Genre\": genre,\n    objet_email,\n    mail_personnalise\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4016,
+        -80
+      ],
+      "id": "35de6c1c-bbb0-4b0f-903e-36f166cc1157",
+      "name": "Cible 5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        5840,
+        -416
+      ],
+      "id": "286f6265-c624-464e-b4bd-2e1603c329a8",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "391181c6-b7cc-4886-b34a-d79903ff9e2b",
+              "name": "Objet",
+              "value": "={{ $('Merge').item.json.objet_email }}",
+              "type": "string"
+            },
+            {
+              "id": "79a47e8a-632a-4118-8b8d-fd72634c2b4a",
+              "name": "Mail",
+              "value": "={{ $('Merge').item.json.mail_personnalise }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6096,
+        -400
+      ],
+      "id": "0cf00349-fef8-4850-bbe8-79029f36ecdd",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "313bc179-f2a8-4c1c-91ae-58d85f661ed9",
+              "leftValue": "={{ $json.Sent }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1536,
+        -672
+      ],
+      "id": "2e1b7ac8-c8dc-4b4f-b422-a77bb8560aec",
+      "name": "If"
+    }
+  ],
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Cible 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cible 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cible 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cible 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cible 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cible 1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cible 2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cible 3": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cible 4": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cible 5": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "name": "Follow up copy 3 Juillet",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3696,
+        -448
+      ],
+      "id": "05437212-5618-416e-a151-e9980853a763",
+      "name": "Send a message",
+      "webhookId": "d27ab537-cc65-486f-9ecb-f13d4e81ebba",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Q892hoMjvKII3qCr",
+          "name": "3juillet"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1wlgjAjT0yIYRWjKNCEEoZQWNgWD5_dRaks7F3fLXxPE",
+          "mode": "list",
+          "cachedResultName": "Gmail Isenji Systems x 3juillet x Ulteam",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wlgjAjT0yIYRWjKNCEEoZQWNgWD5_dRaks7F3fLXxPE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Suivi des mails envoyés",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wlgjAjT0yIYRWjKNCEEoZQWNgWD5_dRaks7F3fLXxPE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Statut de l'envoi",
+              "displayName": "Statut de l'envoi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Prénom",
+              "displayName": "Prénom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Entreprise",
+              "displayName": "Entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Objet",
+              "displayName": "Objet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Descriptif de l'entreprise",
+              "displayName": "Descriptif de l'entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Outline",
+              "displayName": "Outline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date d'envoi",
+              "displayName": "Date d'envoi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "R1_Date",
+              "displayName": "R1_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Scraped",
+              "displayName": "Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4128,
+        -448
+      ],
+      "id": "4487c155-15f6-4806-a241-3df28bf42ff7",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pje9T8IYNsvrozkJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -336
+      ],
+      "id": "50438296-e6c2-4b91-8260-09a8efecf9a6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===================== HELPERS =====================\nfunction cleanKey(s) {\n  return String(s ?? \"\")\n    .normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\")\n    .replace(/[’‘`´]/g, \"'\")\n    .replace(/\\s+/g, \" \")\n    .trim()\n    .toLowerCase();\n}\n\nfunction getByPossibleKeys(obj, possibleKeys) {\n  const keys = Object.keys(obj || {});\n  const map = new Map(keys.map(k => [cleanKey(k), k]));\n  for (const pk of possibleKeys) {\n    const real = map.get(cleanKey(pk));\n    if (real !== undefined) return { key: real, value: obj[real] };\n  }\n  return { key: null, value: null };\n}\n\nfunction toISODate(value) {\n  if (value === null || value === undefined || value === \"\") return null;\n\n  if (value instanceof Date && !isNaN(value.getTime())) {\n    return value.toISOString().slice(0, 10);\n  }\n\n  if (typeof value === \"number\" && Number.isFinite(value)) {\n    const epoch = new Date(Date.UTC(1899, 11, 30));\n    const d = new Date(epoch.getTime() + value * 86400000);\n    return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);\n  }\n\n  const s = String(value).trim();\n\n  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(s)) return s;\n\n  const m1 = s.match(/^(\\d{4}-\\d{2}-\\d{2})/);\n  if (m1) return m1[1];\n\n  const m2 = s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})/);\n  if (m2) return `${m2[3]}-${m2[2]}-${m2[1]}`;\n\n  const d = new Date(s);\n  return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);\n}\n\nfunction isoToDateUTC(iso) {\n  if (!iso || !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(iso))) return null;\n  const [y, m, d] = iso.split(\"-\").map(Number);\n  const dt = new Date(Date.UTC(y, m - 1, d));\n  return isNaN(dt.getTime()) ? null : dt;\n}\n\nfunction isWeekend(dateUTC) {\n  const day = dateUTC.getUTCDay();\n  return day === 0 || day === 6;\n}\n\n// ---- Jours fériés FR (métropole) ----\nfunction easterSundayUTC(year) {\n  // Algorithme de Meeus/Jones/Butcher (valide années modernes)\n  const a = year % 19;\n  const b = Math.floor(year / 100);\n  const c = year % 100;\n  const d = Math.floor(b / 4);\n  const e = b % 4;\n  const f = Math.floor((b + 8) / 25);\n  const g = Math.floor((b - f + 1) / 3);\n  const h = (19 * a + b - d - g + 15) % 30;\n  const i = Math.floor(c / 4);\n  const k = c % 4;\n  const l = (32 + 2 * e + 2 * i - h - k) % 7;\n  const m = Math.floor((a + 11 * h + 22 * l) / 451);\n  const month = Math.floor((h + l - 7 * m + 114) / 31); // 3=March, 4=April\n  const day = ((h + l - 7 * m + 114) % 31) + 1;\n\n  return new Date(Date.UTC(year, month - 1, day));\n}\n\nfunction dateToISO(dUTC) {\n  return dUTC.toISOString().slice(0, 10);\n}\n\nfunction addDaysUTC(dateUTC, days) {\n  return new Date(dateUTC.getTime() + days * 86400000);\n}\n\nfunction getFrenchHolidaysISO(year) {\n  const holidays = new Set();\n\n  // Fixes\n  holidays.add(`${year}-01-01`); // Jour de l'an\n  holidays.add(`${year}-05-01`); // Fête du Travail\n  holidays.add(`${year}-05-08`); // Victoire 1945\n  holidays.add(`${year}-07-14`); // Fête nationale\n  holidays.add(`${year}-08-15`); // Assomption\n  holidays.add(`${year}-11-01`); // Toussaint\n  holidays.add(`${year}-11-11`); // Armistice\n  holidays.add(`${year}-12-25`); // Noël\n\n  // Mobiles (basés sur Pâques)\n  const easter = easterSundayUTC(year);\n  const easterMonday = addDaysUTC(easter, 1);\n  const ascension = addDaysUTC(easter, 39);\n  const pentecostMonday = addDaysUTC(easter, 50);\n\n  holidays.add(dateToISO(easterMonday));       // Lundi de Pâques\n  holidays.add(dateToISO(ascension));         // Ascension\n  holidays.add(dateToISO(pentecostMonday));   // Lundi de Pentecôte\n\n  return holidays;\n}\n\nfunction isHolidayFR(dateUTC, holidaysSet) {\n  return holidaysSet.has(dateToISO(dateUTC));\n}\n\nfunction isBusinessDayFR(dateUTC, holidaysSet) {\n  return !isWeekend(dateUTC) && !isHolidayFR(dateUTC, holidaysSet);\n}\n\n// Ajoute N jours ouvrés (hors WE + fériés FR)\nfunction addBusinessDaysFR(startISO, days, holidaysSet) {\n  const start = isoToDateUTC(startISO);\n  if (!start) return null;\n\n  let dt = start;\n  let added = 0;\n\n  while (added < days) {\n    dt = addDaysUTC(dt, 1);\n    if (!isBusinessDayFR(dt, holidaysSet)) continue;\n    added++;\n  }\n  return dateToISO(dt);\n}\n\nfunction isDue(todayISO, dueISO) {\n  const t = isoToDateUTC(todayISO);\n  const d = isoToDateUTC(dueISO);\n  if (!t || !d) return false;\n  return t.getTime() >= d.getTime();\n}\n\n// ===================== MAIN =====================\nconst now = new Date();\nconst todayISO = now.toISOString().slice(0, 10);\nconst year = now.getUTCFullYear();\nconst holidaysFR = getFrenchHolidaysISO(year);\n\nconst items = $input.all();\n\nreturn items.map(it => {\n  const row = it.json;\n\n  // 📌 Date d’envoi initial\n  const sentCol = getByPossibleKeys(row, [\n    \"Date d'envoi\",\n    \"Date d’envoi\",\n    \"date d'envoi\",\n    \"date d’envoi\",\n    \"Date_envoi\",\n    \"Date d envoi\"\n  ]);\n\n  // 📌 Dates relances\n  const r1Col = getByPossibleKeys(row, [\n    \"R1_Date\",\n    \"R1 date\",\n    \"r1_date\",\n    \"R1 Date\",\n    \"Date relance 1\",\n    \"Date de relance 1\"\n  ]);\n\n  const r2Col = getByPossibleKeys(row, [\n    \"R2_Date\",\n    \"R2 date\",\n    \"r2_date\",\n    \"R2 Date\",\n    \"Date relance 2\",\n    \"Date de relance 2\"\n  ]);\n\n  const sentISO = toISODate(sentCol.value);\n  const r1ISO = toISODate(r1Col.value);\n  const r2ISO = toISODate(r2Col.value);\n\n  let action = \"SKIP\";\n  let dueR1 = null;\n  let dueR2 = null;\n\n  // R1 = J+4 ouvrés FR (hors WE + fériés)\n  if (sentISO) dueR1 = addBusinessDaysFR(sentISO, 4, holidaysFR);\n\n  // R2 = J+10 ouvrés FR (hors WE + fériés)\n  if (sentISO) dueR2 = addBusinessDaysFR(sentISO, 10, holidaysFR);\n\n  // Priorité : R1 puis R2\n  if (sentISO && !r1ISO && dueR1 && isDue(todayISO, dueR1)) {\n    action = \"SEND_R1\";\n  } else if (sentISO && r1ISO && !r2ISO && dueR2 && isDue(todayISO, dueR2)) {\n    action = \"SEND_R2\";\n  }\n\n  return {\n    json: {\n      ...row,\n      today: todayISO,\n      action,\n      should_send: action !== \"SKIP\",\n\n      // Debug\n      debug_found_sent_key: sentCol.key,\n      debug_sent: sentISO,\n      debug_found_r1_key: r1Col.key,\n      debug_r1_done: r1ISO,\n      debug_due_r1: dueR1,\n      debug_found_r2_key: r2Col.key,\n      debug_r2_done: r2ISO,\n      debug_due_r2: dueR2,\n      debug_holidays_year: year\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1312,
+        -336
+      ],
+      "id": "a581f92e-899e-4c4e-856b-6e52ef65fc69",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5d439c58-5a84-4c41-b997-94497efef4a6",
+              "leftValue": "={{ $json.should_send }}",
+              "rightValue": "=true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1568,
+        -336
+      ],
+      "id": "cfc9fde2-f06f-49a8-af05-abe34d7b9052",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4496,
+        -80
+      ],
+      "id": "bd0fba85-4839-4444-916f-2bbdc8a9baf3",
+      "name": "Wait",
+      "webhookId": "298ff5f6-52a3-4652-939e-c2fd12d94897"
+    },
+    {
+      "parameters": {
+        "maxItems": 30
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1968,
+        -384
+      ],
+      "id": "4362015e-4e33-4b6f-a0c1-9b66dcae46a5",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2352,
+        -416
+      ],
+      "id": "0ff2d63f-3d04-4c38-ac6f-82960dfe227c",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.stage }}",
+                    "rightValue": "=R1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a2dca894-6d19-49e5-8112-8d36cd575808"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ceaa8194-dd5d-4e44-bf23-32370caf152f",
+                    "leftValue": "={{ $json.stage }}",
+                    "rightValue": "R2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        2752,
+        -416
+      ],
+      "id": "18db0eef-44b8-4f72-9354-9a8335137e2a",
+      "name": "Switch Persona"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "07fa6a74-51f8-4471-aeb6-e89382d3922f",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3152,
+        -528
+      ],
+      "id": "2c43f170-8928-4e30-a967-34c77df952b6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d4f141af-078e-4148-aa3d-3364144a47aa",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3152,
+        -288
+      ],
+      "id": "d035ee86-9296-498b-b6d0-281678b97684",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ",
+          "mode": "list",
+          "cachedResultName": "BASE COLD MAIL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 420187147,
+          "mode": "list",
+          "cachedResultName": "Cold Mail",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit#gid=420187147"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        992,
+        -320
+      ],
+      "id": "a9aa91ab-7235-4117-bb94-c0edcdef8f9e",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pje9T8IYNsvrozkJ",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Switch Persona",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Persona": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

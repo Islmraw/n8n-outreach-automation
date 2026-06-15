@@ -1,0 +1,559 @@
+{
+  "name": "Gmail Send 3 Juillet",
+  "nodes": [
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "={{ $json[\"Objet de mail\"] }}",
+        "emailType": "text",
+        "message": "={{ $json[\"Mail 1\"] }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "François IRIGOYEN - Studio 3Juillet!"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1280,
+        -80
+      ],
+      "id": "319fa066-9a7c-48e8-b005-7af496ff2d7f",
+      "name": "Send a message",
+      "webhookId": "12919cbf-6bef-4742-8cfb-0a7d860eb6d2",
+      "retryOnFail": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Q892hoMjvKII3qCr",
+          "name": "3juillet"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "maxItems": 30
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        480,
+        -96
+      ],
+      "id": "eb9196f5-1461-4c19-83f9-e14c0a0febc1",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "jsCode": "// === CONFIG ICI ===\nconst holidays = [\n  // --- 2025 (on ne garde que décembre) ---\n  '2025-12-25', // Noël\n\n  // --- 2026 (France) ---\n  '2026-01-01', // Jour de l'an\n  '2026-04-06', // Lundi de Pâques\n  '2026-05-01', // Fête du Travail\n  '2026-05-08', // Victoire 1945\n  '2026-05-14', // Ascension\n  '2026-05-25', // Lundi de Pentecôte\n  '2026-07-14', // Fête nationale\n  '2026-08-15', // Assomption\n  '2026-11-01', // Toussaint\n  '2026-11-11', // Armistice 1918\n  '2026-12-25', // Noël\n\n  // --- 2027 (France) ---\n  '2027-01-01', // Jour de l'an\n  '2027-03-29', // Lundi de Pâques\n  '2027-05-01', // Fête du Travail\n  '2027-05-08', // Victoire 1945\n  '2027-05-06', // Ascension\n  '2027-05-17', // Lundi de Pentecôte\n  '2027-07-14', // Fête nationale\n  '2027-08-15', // Assomption\n  '2027-11-01', // Toussaint\n  '2027-11-11', // Armistice 1918\n  '2027-12-25', // Noël\n];\n\n// === LOGIQUE ===\nconst now = new Date();\nconst parisNow = new Date(\n  now.toLocaleString('en-US', { timeZone: 'Europe/Paris' })\n);\n\nconst day = parisNow.getDay(); // 0 = dimanche, 6 = samedi\nconst todayStr = parisNow.toISOString().slice(0, 10); // YYYY-MM-DD\n\n// Week-end → on arrête tout\nif (day === 0 || day === 6) {\n  // Retourne un tableau vide = le workflow s'arrête ici\n  return [];\n}\n\n// Jour férié → on arrête tout\nif (holidays.includes(todayStr)) {\n  return [];\n}\n\n// Sinon, on continue\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        -400
+      ],
+      "id": "2f87451f-ce96-4623-96f4-84d7d47032e4",
+      "name": "W-E + Jour fèriés"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ",
+          "mode": "list",
+          "cachedResultName": "BASE COLD MAIL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 821127024,
+          "mode": "list",
+          "cachedResultName": "Cold Mail",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit#gid=821127024"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        -96
+      ],
+      "id": "342c2291-d366-4ada-be68-d0ada2905411",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pje9T8IYNsvrozkJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ",
+          "mode": "list",
+          "cachedResultName": "BASE COLD MAIL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 821127024,
+          "mode": "list",
+          "cachedResultName": "Cold Mail",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rB5Zl0WAH3nGOlJpBNG9yoT3f6B4SMoJ0g3NGKAfBMQ/edit#gid=821127024"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Sent",
+            "Date d'envoie": "={{ $('Code in JavaScript').item.json.sent_at }}",
+            "row_number": "={{ $('Loop Over Items').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nom",
+              "displayName": "Nom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Prénom ",
+              "displayName": "Prénom ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Entreprise",
+              "displayName": "Entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Site ",
+              "displayName": "Site ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Objet de mail",
+              "displayName": "Objet de mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mail 1",
+              "displayName": "Mail 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date d'envoie",
+              "displayName": "Date d'envoie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Relance 1",
+              "displayName": "Relance 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date de Relance 1",
+              "displayName": "Date de Relance 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Relance 2 ",
+              "displayName": "Relance 2 ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date de relance 2",
+              "displayName": "Date de relance 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1584,
+        -96
+      ],
+      "id": "633137c8-5b63-456c-a041-8f3ce8ea6f94",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pje9T8IYNsvrozkJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        32,
+        -480
+      ],
+      "id": "9a0ff3b6-b265-4ec5-9ef5-621fc22b89c8",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// délai aléatoire entre 2 et 8 minutes\nconst delayMinutes = 2 + Math.floor(Math.random() * 7);\n\nreturn {\n  json: {\n    ...$json,\n    delay_minutes: delayMinutes\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1808,
+        -112
+      ],
+      "id": "030b2aef-9daf-4534-bb3c-1d3eaae41213",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        736,
+        -96
+      ],
+      "id": "187464a1-7a45-4c73-867e-6e238286d9c7",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": "={{ $json.delay_minutes }}",
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2048,
+        -32
+      ],
+      "id": "b04c9f74-d16a-4607-abca-ffb02264ce6a",
+      "name": "Wait",
+      "webhookId": "cd26c4b4-0fbd-4009-9739-a7ad3c3d14c0"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "05bd2e41-3612-4228-a4ef-6955f42375d1",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Draft",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        192,
+        -96
+      ],
+      "id": "e08a632d-b4a3-435e-9a71-8b88d9b3e060",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = new Date();\n\nconst sent_at =\n  now.getFullYear() + \"-\" +\n  String(now.getMonth() + 1).padStart(2, \"0\") + \"-\" +\n  String(now.getDate()).padStart(2, \"0\") + \" \" +\n  String(now.getHours()).padStart(2, \"0\") + \":\" +\n  String(now.getMinutes()).padStart(2, \"0\") + \":\" +\n  String(now.getSeconds()).padStart(2, \"0\");\n\nreturn {\n  json: {\n    ...$json,\n    sent_at\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        992,
+        -80
+      ],
+      "id": "e36d79cd-0b3d-4408-9099-7aed6b4d955e",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "fromEmail": "=client@example.com",
+        "toEmail": "=contact@example.com",
+        "subject": "=Yo",
+        "emailFormat": "text",
+        "text": "=Salutations",
+        "options": {
+          "appendAttribution": false,
+          "allowUnauthorizedCerts": true
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1536,
+        -496
+      ],
+      "id": "095c579d-941c-4a07-b859-48773c4f2872",
+      "name": "Send email",
+      "webhookId": "6ec25895-0d38-4c8b-b94c-4520031a27ca",
+      "credentials": {
+        "smtp": {
+          "id": "KmNNC5sznPTNilFm",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -96
+      ],
+      "id": "26b283f4-530b-41aa-8e3e-cece2a64397d",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "connections": {
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "W-E + Jour fèriés": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        []
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
